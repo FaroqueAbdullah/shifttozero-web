@@ -21,7 +21,8 @@ const postCard = `_id, title, "slug": slug.current, category, coverImage, excerp
  * the dataset; they must never reach the public site, so every public post query excludes them.
  * The admin queries below still count and list them, so they can be found and deleted.
  */
-const publicPost = `_type == "post" && defined(slug.current) && !(_id in path("seed-*"))`;
+// Not `!(_id in path("seed-*"))`: that evaluates to null for every document and hides all posts.
+const publicPost = `_type == "post" && defined(slug.current) && !string::startsWith(_id, "seed-")`;
 
 export const POSTS_QUERY = defineQuery(`*[${publicPost}]
   | order(publishedAt desc){ ${postCard} }`);
