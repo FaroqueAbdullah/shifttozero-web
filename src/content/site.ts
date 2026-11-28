@@ -160,11 +160,16 @@ export const tracks = [
 ];
 
 /**
- * Team shown on /about. Only confirmed people are listed.
- * TODO(Faroque): add the other co-founders (name, role, one-line background). Do not add
- * placeholder people; leave them out until confirmed.
+ * Team shown on /about, in display order. Only confirmed people are listed (names and roles
+ * confirmed by Faroque, 2026-11-29). Do not add placeholder people. The same people exist as
+ * `teamMember` documents in Sanity, which blog posts reference as authors; keep the two in line.
  */
-export const team = [{ name: "Faroque Abdullah", role: "Co-founder & Research Lead" }];
+export const team = [
+  { name: "Faroque Abdullah", role: "Co-founder & Research Lead" },
+  { name: "Tariqul Islam Tonmoy", role: "Advisor, Data Collection" },
+  { name: "Bidhan Roy", role: "Application Development Lead" },
+  { name: "Tariqul Islam", role: "Integration Lead" },
+];
 
 /** /about */
 export const about = {

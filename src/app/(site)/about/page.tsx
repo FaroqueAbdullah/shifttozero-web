@@ -107,7 +107,6 @@ export default function AboutPage() {
           <p className="mb-8 max-w-3xl font-body-lg text-body-lg text-on-surface-variant">
             STZ was founded by a group of Bangladeshi software and electrical engineers.
           </p>
-          {/* TODO(Faroque): add the other co-founders to `team` in src/content/site.ts. */}
           <ul className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3">
             {team.map((m) => (
               <li
