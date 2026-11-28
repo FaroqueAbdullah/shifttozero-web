@@ -104,7 +104,11 @@ export function BlogExplorer({ posts }: { posts: PostData[] }) {
             </div>
           </>
         ) : (
-          <EmptyState title="No articles found" text="Try a different keyword or category." />
+          <EmptyState
+            {...(posts.length
+              ? { title: "No articles found", text: "Try a different keyword or category." }
+              : { title: "First articles coming soon", text: "Our first research write-ups are on their way." })}
+          />
         )}
       </section>
 

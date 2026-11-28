@@ -16,19 +16,26 @@ export const SITE_SETTINGS_QUERY = defineQuery(`*[_type == "siteSettings" && _id
 const postCard = `_id, title, "slug": slug.current, category, coverImage, excerpt, publishedAt, featured, tags,
   ${readTime}, "author": author->{ name, role, photo }, _updatedAt`;
 
-export const POSTS_QUERY = defineQuery(`*[_type == "post" && defined(slug.current)]
+/**
+ * Public blog posts only. The design's fictional sample posts (ids `seed-post-*`) may still be in
+ * the dataset; they must never reach the public site, so every public post query excludes them.
+ * The admin queries below still count and list them, so they can be found and deleted.
+ */
+const publicPost = `_type == "post" && defined(slug.current) && !(_id in path("seed-*"))`;
+
+export const POSTS_QUERY = defineQuery(`*[${publicPost}]
   | order(publishedAt desc){ ${postCard} }`);
 
-export const LATEST_POSTS_QUERY = defineQuery(`*[_type == "post" && defined(slug.current)]
+export const LATEST_POSTS_QUERY = defineQuery(`*[${publicPost}]
   | order(publishedAt desc)[0...$limit]{ ${postCard} }`);
 
-export const POST_QUERY = defineQuery(`*[_type == "post" && slug.current == $slug][0]{
+export const POST_QUERY = defineQuery(`*[${publicPost} && slug.current == $slug][0]{
   ${postCard}, body, seo,
-  "related": *[_type == "post" && defined(slug.current) && slug.current != $slug]
+  "related": *[${publicPost} && slug.current != $slug]
     | order((category == ^.category) desc, publishedAt desc)[0...3]{ ${postCard} }
 }`);
 
-export const POST_SLUGS_QUERY = defineQuery(`*[_type == "post" && defined(slug.current)].slug.current`);
+export const POST_SLUGS_QUERY = defineQuery(`*[${publicPost}].slug.current`);
 
 export const TEAM_QUERY = defineQuery(`*[_type == "teamMember"] | order(order asc, name asc){
   _id, name, role, department, photo, bio, linkedin
