@@ -5,7 +5,7 @@ import { Icon } from "@/components/atoms/Icon";
 import { Reveal } from "@/components/molecules/Reveal";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { PageHero } from "@/components/organisms/site/PageHero";
-import { about, industriesSentence, pillars, team, tracks } from "@/content/site";
+import { about, industriesSentence, pillars, teamGroups, tracks } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -107,20 +107,32 @@ export default function AboutPage() {
           <p className="mb-8 max-w-3xl font-body-lg text-body-lg text-on-surface-variant">
             STZ was founded by a group of Bangladeshi software and electrical engineers.
           </p>
-          <ul className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((m) => (
-              <li
-                key={m.name}
-                className="flex items-center gap-4 rounded-card border border-outline-variant bg-surface-container-lowest p-6"
-              >
-                <Avatar name={m.name} size={56} />
-                <div>
-                  <p className="font-headline-md text-headline-md text-on-surface">{m.name}</p>
-                  <p className="font-body-md text-body-md text-on-surface-variant">{m.role}</p>
-                </div>
-              </li>
+          <div className="flex flex-col gap-12">
+            {teamGroups.map((g) => (
+              <div key={g.id} role="group" aria-labelledby={`team-${g.id}`}>
+                <h3
+                  id={`team-${g.id}`}
+                  className="mb-4 border-b border-outline-variant pb-2 font-label-md text-label-md tracking-wider text-on-surface-variant uppercase"
+                >
+                  {g.title}
+                </h3>
+                <ul className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-3">
+                  {g.members.map((m) => (
+                    <li
+                      key={m.name}
+                      className="flex items-center gap-4 rounded-card border border-outline-variant bg-surface-container-lowest p-6"
+                    >
+                      <Avatar name={m.name} size={56} />
+                      <div>
+                        <p className="font-headline-md text-headline-md text-on-surface">{m.name}</p>
+                        <p className="font-body-md text-body-md text-on-surface-variant">{m.role}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
         <section className="flex flex-col items-start justify-between gap-4 rounded-card bg-primary p-6 text-on-primary md:flex-row md:items-center md:p-8">

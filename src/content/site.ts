@@ -164,16 +164,36 @@ export const tracks = [
  * confirmed by Faroque: the first four on 2026-11-29, the rest on 2026-12-27). Do not add
  * placeholder people. Blog posts reference `teamMember` documents in Sanity as authors; the first
  * four exist there, and anyone else who writes a post needs one too. Keep the two in line.
+ * Grouped into sections on /about, in display order.
  */
-export const team = [
-  { name: "Faroque Abdullah", role: "Co-founder & Research Lead" },
-  { name: "Tariqul Islam Tonmoy", role: "Advisor, Data Collection" },
-  { name: "Bidhan Roy", role: "Application Development Lead" },
-  { name: "Tariqul Islam", role: "Integration Lead" },
-  { name: "Rakib Hosain", role: "Field Data Officer" },
-  { name: "Arafat Islam", role: "Human Resources Coordinator" },
-  { name: "Sheikh Tayef Al Hasan", role: "Event Coordinator, Khulna" },
-  { name: "Sagor Hasan", role: "Event Coordinator, Chattogram" },
+export const teamGroups = [
+  {
+    id: "leadership",
+    title: "Director and Advisor",
+    members: [
+      { name: "Rashid Ahamed Hossaini", role: "Director" },
+      { name: "Tariqul Islam Tonmoy", role: "Advisor, Data Collection" },
+    ],
+  },
+  {
+    id: "engineering",
+    title: "Engineering",
+    members: [
+      { name: "Faroque Abdullah", role: "Co-founder & Research Lead" },
+      { name: "Bidhan Roy", role: "Application Development Lead" },
+      { name: "Tariqul Islam", role: "Integration Lead" },
+    ],
+  },
+  {
+    id: "coordinators",
+    title: "Coordinators",
+    members: [
+      { name: "Rakib Hosain", role: "Field Data Officer" },
+      { name: "Arafat Islam", role: "Human Resources Coordinator" },
+      { name: "Sheikh Tayef Al Hasan", role: "Event Coordinator, Khulna" },
+      { name: "Sagor Hasan", role: "Event Coordinator, Chattogram" },
+    ],
+  },
 ];
 
 /** /about */
