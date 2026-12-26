@@ -161,14 +161,19 @@ export const tracks = [
 
 /**
  * Team shown on /about, in display order. Only confirmed people are listed (names and roles
- * confirmed by Faroque, 2026-11-29). Do not add placeholder people. The same people exist as
- * `teamMember` documents in Sanity, which blog posts reference as authors; keep the two in line.
+ * confirmed by Faroque: the first four on 2026-11-29, the rest on 2026-12-27). Do not add
+ * placeholder people. Blog posts reference `teamMember` documents in Sanity as authors; the first
+ * four exist there, and anyone else who writes a post needs one too. Keep the two in line.
  */
 export const team = [
   { name: "Faroque Abdullah", role: "Co-founder & Research Lead" },
   { name: "Tariqul Islam Tonmoy", role: "Advisor, Data Collection" },
   { name: "Bidhan Roy", role: "Application Development Lead" },
   { name: "Tariqul Islam", role: "Integration Lead" },
+  { name: "Rakib Hosain", role: "Field Data Officer" },
+  { name: "Arafat Islam", role: "Human Resources Coordinator" },
+  { name: "Sheikh Tayef Al Hasan", role: "Event Coordinator, Khulna" },
+  { name: "Sagor Hasan", role: "Event Coordinator, Chattogram" },
 ];
 
 /** /about */
