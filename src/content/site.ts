@@ -177,7 +177,7 @@ export const about = {
   lede: `${ORG_SUMMARY} We are in our pilot phase.`,
   who: [
     "Shift to Zero Carbon (STZ) is a Bangladeshi climate movement. We work on one problem: greenhouse-gas emissions from industry in Bangladesh.",
-    "A group of Bangladeshi software and electrical engineers started STZ in mid-2025. We are in our pilot phase, which means we are testing our approach with a small number of factories before we grow.",
+    "STZ was started in mid-2025 by a few Bangladeshi software and electrical engineers, together with industrialists, most of them from the garments sector. We are in our pilot phase, which means we are testing our approach with a small number of factories before we grow.",
     "Our long-term goal is low-cost, low-effort carbon measurement and reduction for industries across South Asia.",
   ],
 };
