@@ -7,14 +7,17 @@ export const metadata: Metadata = pageMetadata({ path: "/privacy", title: "Priva
 // DRAFT: have this reviewed before launch.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 2026">
+    <LegalPage title="Privacy Policy" updated="December 2026">
       <p>
         Shift to Zero Carbon (&ldquo;we&rdquo;) respects your privacy. This policy explains what we collect
         through this website and how we use it.
       </p>
       <h2>Information we collect</h2>
       <ul>
-        <li>Details you send through our forms: name, email, organization, phone number and your message.</li>
+        <li>
+          Details you send through our forms: name, email, organization, phone number, your message, and,
+          depending on the form, your skills (volunteering) or your industry sector (partnerships).
+        </li>
         <li>
           Anonymous usage statistics (pages visited, device type) to improve the site. No advertising cookies.
         </li>

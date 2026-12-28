@@ -11,10 +11,12 @@ export const ORG_SUMMARY =
   "A Bangladeshi climate movement working on industrial greenhouse-gas emissions in Bangladesh.";
 
 /**
- * Industries in scope, in display order.
- * TODO(Faroque): confirm 5th industry. The scope is five industries. This list is the four the home
- * page already named (power, garments, cement, leather) plus brick kilns; one of these may not be
- * confirmed. Ship-breaking appears only on /tools/app as an STZ Collect target.
+ * Industries in scope, in display order: the industries STZ works on, not a ranking by emissions.
+ * TODO(Faroque): confirm this list. Power, garments, cement and leather came from the original
+ * design's unsourced emissions chart, which Home no longer shows. The blog post
+ * "top-carbon-emitting-industries-in-bangladesh" ranks a different five by emissions (power, gas
+ * leaks, brick kilns, textiles/garments, fertiliser) and says cement plants here mostly grind
+ * imported clinker. Ship-breaking appears only on /tools/app as an STZ Collect target.
  */
 export const INDUSTRIES = ["brick kilns", "garments", "cement", "leather", "power"] as const;
 
@@ -43,31 +45,34 @@ export const pillars = [
   },
 ];
 
-/** Home, section 1. */
+/** Home, section 1. The founding line matches `about.who` below. */
 export const whatWeDo = {
   eyebrow: "Climate movement · Bangladesh · pilot phase",
   title: "Cutting industrial carbon in Bangladesh, one factory at a time.",
-  text: `Shift to Zero Carbon is a Bangladeshi climate movement, started in mid-2025 by a group of software and electrical engineers. We study how Bangladesh's factories (${industriesSentence}) produce emissions, and turn that research into practical, affordable ways to reduce them.`,
+  text: `Shift to Zero Carbon is a Bangladeshi climate movement, started in mid-2025 by software and electrical engineers together with industrialists from the garments sector. We study how Bangladesh's factories (${industriesSentence}) produce emissions, and turn that research into practical, affordable ways to reduce them.`,
   pillars,
 };
 
 /**
- * Bangladesh industrial emissions chart on Home.
- * TODO(Faroque): add the source and year for these four shares. They came with the original
- * design and no source is recorded in the repo. Brick kilns are not shown because no figure
- * for them was given; do not add one without a source.
+ * Bangladesh industrial emissions chart on Home. Same data as the chart in the blog post
+ * "top-carbon-emitting-industries-in-bangladesh": NDC 3.0 Tables 1 and 2, 2022, in Mt CO₂e:
+ * power 42.5, fuel burned in manufacturing 23.8, gas leaks and venting 10.0, brick kilns 7.5,
+ * industrial processes 6.7 (total 90.5). Shares are of that total, rounded, so they sum to 99.
+ * Garments have no national figure; they are inside "fuel burned in factories". Keep this in line
+ * with the post if either changes.
  */
 export const emissions = {
-  title: "Bangladesh industrial emissions",
+  title: "Bangladesh industrial emissions, 2022",
   breakdown: [
-    { _key: "power", label: "Power generation", percent: 40 },
-    { _key: "garments", label: "Ready-made garments", percent: 27 },
-    { _key: "cement", label: "Cement", percent: 15 },
-    { _key: "other", label: "Leather and other", percent: 18 },
+    { _key: "power", label: "Power generation", percent: 47 },
+    { _key: "manufacturing", label: "Fuel burned in factories (incl. garments)", percent: 26 },
+    { _key: "gas", label: "Gas leaks and venting", percent: 11 },
+    { _key: "kilns", label: "Brick kilns", percent: 8 },
+    { _key: "process", label: "Industrial processes (e.g. fertiliser)", percent: 7 },
   ],
-  footnote: "Share of total industrial emissions in Bangladesh.",
-  /** Shown under the chart. Replace with e.g. "Source: <publisher>, <year>." */
-  source: "Source and year to be added.",
+  footnote: "Share of industrial emissions (CO₂e) in Bangladesh, rounded.",
+  /** Shown under the chart. */
+  source: "Source: Government of Bangladesh, NDC 3.0 (2025), Tables 1 and 2.",
 };
 
 /** Home: replaces the old impact numbers with what has actually happened so far. */
@@ -111,11 +116,14 @@ export const whereWeAre = {
 export const APP_NAME = "STZ Collect";
 export const APP_STATUS = "in development · v0.1";
 
-/** /tools, section 1 (was Sanity `appIntro`; the wording now names STZ Collect and its status). */
+/**
+ * /tools, section 1 (was Sanity `appIntro`; the wording now names STZ Collect and its status).
+ * Target industries match /tools/app (appDocs.ts): brick kilns and ship-breaking first, garments later.
+ */
 export const appIntro = {
   eyebrow: `${APP_NAME} · ${APP_STATUS}`,
   title: "Most carbon tools are built for analysts. Most emissions happen on the factory floor.",
-  text: `Today's carbon calculators assume a sustainability team: spreadsheets, English, emission factors and scopes. But in Bangladesh's brick kilns, garment units and ship-breaking yards, the people who know how much coal was burned are workers and supervisors, often with limited reading, shared phones and weak networks. We are designing ${APP_NAME}, an app that lets them record what they already know (sacks of coal, gas cylinders, meter readings) by tapping, speaking in Bangla or taking a photo, and turns it into a standards-based GHG inventory.`,
+  text: `Today's carbon calculators assume a sustainability team: spreadsheets, English, emission factors and scopes. But in Bangladesh's brick kilns and ship-breaking yards, the people who know how much coal was burned are workers and supervisors, often with limited reading, shared phones and weak networks. We are designing ${APP_NAME}, an app that lets them record what they already know (sacks of coal, gas cylinders, meter readings) by tapping, speaking in Bangla or taking a photo, and turns it into a standards-based GHG inventory.`,
   comparison: [
     { _key: "who", typical: "A trained sustainability analyst", ours: "A kiln worker or yard supervisor" },
     {
@@ -144,7 +152,7 @@ export const tracks = [
     label: "Track 1",
     icon: "integration_instructions",
     title: "Integration support",
-    text: "Some factories have staff who can manage complex data. We help them adopt existing third-party emissions software. We did not build that software; we help a factory start using it. So far we have supported 2 garment companies this way.",
+    text: "Some factories have staff who can manage complex data. We help them adopt existing third-party emissions software. We did not build that software; we help a factory start using it. So far we have supported 2 garment factories this way.",
     href: "/tools#integration",
     cta: "How integration support works",
   },
@@ -153,7 +161,7 @@ export const tracks = [
     label: "Track 2",
     icon: "record_voice_over",
     title: APP_NAME,
-    text: `Many workers who hold the data cannot read, so forms fail them. ${APP_NAME} is a voice-first data-collection app for brick kilns, garment units and ship-breaking yards. It is in development: design and early prototype, v0.1.`,
+    text: `Many workers who hold the data cannot read, so forms fail them. ${APP_NAME} is a voice-first data-collection app, designed first for brick kilns and ship-breaking yards, with garment units to follow. It is in development: design and early prototype, v0.1.`,
     href: "/tools/app",
     cta: `Read the ${APP_NAME} design`,
   },
@@ -162,8 +170,9 @@ export const tracks = [
 /**
  * Team shown on /about, in display order. Only confirmed people are listed (names and roles
  * confirmed by Faroque: the first four on 2026-11-29, the rest from 2026-12-27 on). Do not add
- * placeholder people. Blog posts reference `teamMember` documents in Sanity as authors; the first
- * four exist there, and anyone else who writes a post needs one too. Keep the two in line.
+ * placeholder people. Blog posts reference `teamMember` documents in Sanity as authors; Faroque
+ * Abdullah, Tariqul Islam Tonmoy, Bidhan Roy and Tariqul Islam exist there, and anyone else who
+ * writes a post needs one too. Keep the two in line (names, roles and departments).
  * Grouped into sections on /about, in display order.
  */
 export const teamGroups = [

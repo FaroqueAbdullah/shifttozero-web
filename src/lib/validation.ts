@@ -12,11 +12,18 @@ export const antiSpam = {
   startedAt: z.coerce.number(),
 };
 
+/**
+ * Partnership form sectors: the industries the site says it works on (INDUSTRIES in
+ * src/content/site.ts, plus ship-breaking from /tools/app). Keep the two in line. Stored as plain
+ * text, so submissions made with the old list still display.
+ */
 export const INDUSTRY_SECTORS = [
-  "Manufacturing",
-  "Energy & Utilities",
-  "Transportation",
-  "Construction & Materials",
+  "Brick kilns",
+  "Garments & textiles",
+  "Cement",
+  "Leather",
+  "Power",
+  "Ship-breaking",
   "Other",
 ] as const;
 

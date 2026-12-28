@@ -9,7 +9,7 @@ import { GrowBar } from "./GrowBar";
 
 type WhatWeDoProps = { whatWeDo: typeof WhatWeDoContent; emissions: typeof Emissions };
 
-const barTone = ["bg-primary", "bg-tertiary", "bg-primary-container", "bg-outline"];
+const barTone = ["bg-primary", "bg-tertiary", "bg-primary-container", "bg-secondary", "bg-outline"];
 
 /** Section 1: who we are and why it matters (opening section of Home). */
 export function WhatWeDo({ whatWeDo: content, emissions }: WhatWeDoProps) {

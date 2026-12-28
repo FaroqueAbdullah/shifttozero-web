@@ -105,7 +105,8 @@ export default function AboutPage() {
             Who is behind it
           </h2>
           <p className="mb-8 max-w-3xl font-body-lg text-body-lg text-on-surface-variant">
-            STZ was founded by a group of Bangladeshi software and electrical engineers.
+            STZ was founded by Bangladeshi software and electrical engineers, together with industrialists
+            from the garments sector.
           </p>
           <div className="flex flex-col gap-12">
             {teamGroups.map((g) => (
