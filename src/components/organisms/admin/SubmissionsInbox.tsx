@@ -98,7 +98,12 @@ export function SubmissionsInbox({ items, selected, status }: InboxProps) {
                 <p className="font-label-md text-label-md text-primary">{TYPE_LABEL[selected.type]}</p>
               </div>
               <div className="flex gap-2">
-                <form action={updateSubmissionStatus} className="flex gap-2">
+                {/* Keyed so the select remounts with the saved status, and with each submission's own status. */}
+                <form
+                  key={`${selected.id}:${selected.status}`}
+                  action={updateSubmissionStatus}
+                  className="flex gap-2"
+                >
                   <input type="hidden" name="id" value={selected.id} />
                   <label htmlFor="submission-status" className="sr-only">
                     Status
@@ -175,7 +180,7 @@ export function SubmissionsInbox({ items, selected, status }: InboxProps) {
                   </li>
                 ))}
               </ul>
-              <form action={addNote} className="flex flex-col gap-2">
+              <form key={selected.id} action={addNote} className="flex flex-col gap-2">
                 <input type="hidden" name="id" value={selected.id} />
                 <label htmlFor="note-body" className="sr-only">
                   Internal note

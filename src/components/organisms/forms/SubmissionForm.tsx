@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, type FormEvent, type ReactNode } from "react";
 import { Icon } from "@/components/atoms/Icon";
 import type { FormState } from "@/lib/actions/submit";
 import { cn } from "@/lib/utils";
@@ -33,11 +33,11 @@ export function SubmissionForm({
   children,
 }: SubmissionFormProps) {
   const [state, formAction, pending] = useActionState(action, { status: "idle" });
-  const startedAt = useRef<HTMLInputElement>(null);
-
-  // Stamp the time the form became interactive (used by the server-side bot check).
+  // Time the form became interactive, for the server-side bot check. Kept in a ref and added at
+  // submit: a hidden input's value is rewritten from defaultValue whenever the form re-renders.
+  const startedAt = useRef(0);
   useEffect(() => {
-    if (startedAt.current) startedAt.current.value = String(Date.now());
+    startedAt.current = Date.now();
   }, []);
 
   if (state.status === "success") {
@@ -55,8 +55,23 @@ export function SubmissionForm({
 
   const errors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
 
+  // Submitting through `action` alone makes React reset the form when the action ends, which
+  // wipes what the person typed whenever the server rejects a field.
+  // Dispatching from onSubmit skips that reset; `action` stays as the no-JavaScript fallback.
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    data.set("startedAt", String(startedAt.current));
+    startTransition(() => formAction(data));
+  };
+
   return (
-    <form action={formAction} className="flex flex-grow flex-col gap-6" noValidate={false}>
+    <form
+      action={formAction}
+      onSubmit={onSubmit}
+      className="flex flex-grow flex-col gap-6"
+      noValidate={false}
+    >
       {state.status === "error" && (
         <p
           role="alert"
@@ -80,7 +95,8 @@ export function SubmissionForm({
           defaultValue=""
         />
       </div>
-      <input ref={startedAt} type="hidden" name="startedAt" defaultValue="0" />
+      {/* Only reaches the server as-is when JavaScript is off; onSubmit sets the real time. */}
+      <input type="hidden" name="startedAt" defaultValue="0" />
 
       <div className="mt-auto pt-4">
         <button
