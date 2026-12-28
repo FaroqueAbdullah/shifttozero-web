@@ -40,6 +40,28 @@ export const post = defineType({
     defineField({ name: "excerpt", type: "text", rows: 3, validation: (r) => r.max(300) }),
     defineField({ name: "author", type: "reference", to: [{ type: "teamMember" }] }),
     defineField({ name: "publishedAt", type: "datetime", initialValue: () => new Date().toISOString() }),
+    defineField({
+      name: "firstPublished",
+      title: "First published elsewhere",
+      type: "object",
+      description:
+        'Fill in when the post first appeared somewhere else (LinkedIn, Medium, ...) and "Published at" is that original date. The post then says "First published on <place>", so a date earlier than this website is explained.',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({
+          name: "platform",
+          title: "Where",
+          type: "string",
+          description: "For example: LinkedIn, Medium, Facebook",
+        }),
+        defineField({
+          name: "url",
+          title: "Link to the original",
+          type: "url",
+          validation: (r) => r.uri({ scheme: ["http", "https"] }),
+        }),
+      ],
+    }),
     defineField({ name: "body", type: "blockContent" }),
     defineField({ name: "seo", type: "seo" }),
   ],

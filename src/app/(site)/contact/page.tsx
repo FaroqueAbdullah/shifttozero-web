@@ -4,6 +4,7 @@ import { Icon } from "@/components/atoms/Icon";
 import { ContactFromQuery } from "@/components/organisms/forms/ContactFromQuery";
 import { ContactForm } from "@/components/organisms/forms/GetInvolvedForms";
 import { PageHero } from "@/components/organisms/site/PageHero";
+import { LEGAL_STATUS } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
@@ -28,6 +29,7 @@ export default function ContactPage() {
               Shift to Zero Carbon is a climate movement in its pilot phase. Choose &ldquo;Funding&rdquo; as
               the topic and we&apos;ll share our funding plan and how contributions are used.
             </p>
+            <p className="mt-2 font-body-md text-body-md text-on-surface-variant">{LEGAL_STATUS}</p>
           </div>
           <a
             href={`mailto:${CONTACT_EMAIL}`}

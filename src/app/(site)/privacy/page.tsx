@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/organisms/site/LegalPage";
+import { LEGAL_STATUS } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ path: "/privacy", title: "Privacy Policy" });
@@ -11,6 +12,11 @@ export default function PrivacyPage() {
       <p>
         Shift to Zero Carbon (&ldquo;we&rdquo;) respects your privacy. This policy explains what we collect
         through this website and how we use it.
+      </p>
+      <h2>Who is responsible</h2>
+      <p>
+        {LEGAL_STATUS} The team is responsible for the information collected through this site. If you have a
+        question about your data, <a href="/contact">contact us</a>.
       </p>
       <h2>Information we collect</h2>
       <ul>

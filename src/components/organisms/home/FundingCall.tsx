@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AnimatedNumber } from "@/components/atoms/AnimatedNumber";
 import { Icon } from "@/components/atoms/Icon";
 import { Reveal } from "@/components/molecules/Reveal";
+import { LEGAL_STATUS } from "@/content/site";
 import type { SiteSettings } from "@/sanity/lib/types";
 import { GrowBar } from "./GrowBar";
 
@@ -28,7 +29,11 @@ export function FundingCall({ funding, brochureUrl }: Pick<SiteSettings, "fundin
           <h2 className="mb-6 font-headline-lg-mobile text-headline-lg-mobile md:font-headline-xl md:text-headline-xl">
             {funding.title}
           </h2>
-          {funding.text && <p className="mb-10 font-body-lg text-body-lg opacity-90">{funding.text}</p>}
+          {funding.text && <p className="mb-4 font-body-lg text-body-lg opacity-90">{funding.text}</p>}
+          <p className="mb-10 font-body-md text-body-md opacity-90">
+            {LEGAL_STATUS} Talk to us before you contribute, and we&apos;ll explain how contributions are
+            received and used.
+          </p>
           <div className="flex flex-col gap-4 sm:flex-row">
             <Link
               href="/contact?topic=Funding"
@@ -48,7 +53,8 @@ export function FundingCall({ funding, brochureUrl }: Pick<SiteSettings, "fundin
           </div>
         </Reveal>
 
-        {/* TODO(Faroque): confirm the "Where your support goes" shares (Sanity: Site settings → funding). */}
+        {/* Shown only when Site settings → funding → allocation is filled in. It was removed on 2026-12-29
+            because the shares were never confirmed; add it back only with a real budget. */}
         {funding.allocation?.length ? (
           <Reveal from="right" delay={0.15}>
             <div className="rounded-feature bg-surface-container-lowest p-6 text-on-surface shadow-2xl md:p-8">

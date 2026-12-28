@@ -79,6 +79,8 @@ export type PostCard = {
 export type Post = PostCard & {
   body?: PortableTextBlock[];
   seo?: Seo;
+  /** Set when the post first appeared elsewhere; `publishedAt` is then the original date. */
+  firstPublished?: { platform?: string; url?: string };
   related: PostCard[];
 };
 

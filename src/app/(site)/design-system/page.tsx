@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { AnimatedNumber } from "@/components/atoms/AnimatedNumber";
 import { Avatar } from "@/components/atoms/Avatar";
 import { Badge } from "@/components/atoms/Badge";
@@ -127,6 +128,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function DesignSystemPage() {
+  // Development reference only. Its sample content (placeholder tools, stats and initials) must not
+  // be reachable on the public site, where it reads as invented claims.
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <div className="container-page flex flex-col gap-16 py-16">
       <header>

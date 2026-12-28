@@ -11,6 +11,15 @@ export const ORG_SUMMARY =
   "A Bangladeshi climate movement working on industrial greenhouse-gas emissions in Bangladesh.";
 
 /**
+ * Legal status, stated wherever the site asks for money or handles personal data (Home funding
+ * section, /contact, /about, /privacy, /terms). Confirmed by Faroque on 2026-12-29: not registered.
+ * When STZ registers (or works through a fiscal sponsor), replace this with the registered name,
+ * type and number, and update the places above.
+ */
+export const LEGAL_STATUS =
+  "Shift to Zero Carbon is not yet a registered organization. It is run by a volunteer team.";
+
+/**
  * Industries in scope, in display order: the industries STZ works on, not a ranking by emissions.
  * TODO(Faroque): confirm this list. Power, garments, cement and leather came from the original
  * design's unsourced emissions chart, which Home no longer shows. The blog post
@@ -214,6 +223,7 @@ export const about = {
     "Shift to Zero Carbon (STZ) is a Bangladeshi climate movement. We work on one problem: greenhouse-gas emissions from industry in Bangladesh.",
     "STZ was started in mid-2025 by a few Bangladeshi software and electrical engineers, together with industrialists, most of them from the garments sector. We are in our pilot phase, which means we are testing our approach with a small number of factories before we grow.",
     "Our long-term goal is low-cost, low-effort carbon measurement and reduction for industries across South Asia.",
+    LEGAL_STATUS,
   ],
 };
 

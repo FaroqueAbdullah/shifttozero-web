@@ -59,7 +59,7 @@ export const settings = {
     },
   ],
   // Not read by the site; the address is CONTACT_EMAIL in src/lib/site-config.ts.
-  contactEmail: "hello@shifttozero.org",
+  contactEmail: "hello@shifttozerocarbon.org",
 };
 
 /**
@@ -263,11 +263,6 @@ export const homeSections = {
   funding: {
     title: "Fund research that cuts real emissions.",
     text: "Your support pays for field studies, the STZ Collect app, and free reports for factories that can't afford consultants.",
-    allocation: [
-      { label: "Field research", percent: 45 },
-      { label: "App & data", percent: 30 },
-      { label: "Free factory reports", percent: 15 },
-      { label: "Operations", percent: 10 },
-    ],
+    // No "allocation": the old 45/30/15/10 split was never a real budget. Add one only when it is.
   },
 };

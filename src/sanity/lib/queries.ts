@@ -31,7 +31,7 @@ export const LATEST_POSTS_QUERY = defineQuery(`*[${publicPost}]
   | order(publishedAt desc)[0...$limit]{ ${postCard} }`);
 
 export const POST_QUERY = defineQuery(`*[${publicPost} && slug.current == $slug][0]{
-  ${postCard}, body, seo,
+  ${postCard}, body, seo, firstPublished,
   "related": *[${publicPost} && slug.current != $slug]
     | order((category == ^.category) desc, publishedAt desc)[0...3]{ ${postCard} }
 }`);

@@ -4,6 +4,23 @@ import { formatDate } from "@/lib/format";
 import { urlFor } from "@/sanity/lib/image";
 import type { Post } from "@/sanity/lib/types";
 
+/** "First published on LinkedIn", linked to the original when there is a URL. */
+function FirstPublished({ source, className }: { source: Post["firstPublished"]; className?: string }) {
+  if (!source?.platform) return null;
+  return (
+    <p className={className}>
+      First published on{" "}
+      {source.url ? (
+        <a href={source.url} target="_blank" rel="noreferrer" className="underline">
+          {source.platform}
+        </a>
+      ) : (
+        source.platform
+      )}
+    </p>
+  );
+}
+
 export function ArticleHeader({ post }: { post: Post }) {
   const authorPhoto = post.author?.photo?.asset ? urlFor(post.author.photo).width(96).height(96).url() : null;
   return (
@@ -21,6 +38,10 @@ export function ArticleHeader({ post }: { post: Post }) {
             {post.author ? `By ${post.author.name} • ` : ""}
             <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
           </p>
+          <FirstPublished
+            source={post.firstPublished}
+            className="mt-1 font-caption text-caption text-white/85"
+          />
         </div>
       </header>
 
@@ -47,6 +68,10 @@ export function ArticleHeader({ post }: { post: Post }) {
             <time dateTime={post.publishedAt} className="font-caption text-caption text-on-surface-variant">
               {formatDate(post.publishedAt, "long")}
             </time>
+            <FirstPublished
+              source={post.firstPublished}
+              className="font-caption text-caption text-on-surface-variant"
+            />
           </div>
         </div>
       </header>
